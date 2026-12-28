@@ -31,3 +31,36 @@ public:
         return result;
     }
 };
+
+class Solution {
+public:
+    int divide(int dividend, int divisor) {
+        if (dividend == divisor)
+            return 1;
+        bool sign = true;
+        if (dividend < 0 && divisor > 0)
+            sign = false;
+        if (dividend > 0 && divisor < 0)
+            sign = false;
+
+        long n = labs((long)dividend);
+        long d = labs((long)divisor);
+        long ans = 0;
+
+        while (n >= d) {
+            int count = 0;
+            while (n >= (d << (count + 1))) {
+                count++;
+            }
+            ans += 1L << count;
+            n -= d << count;
+        }
+
+        if (ans >= INT_MAX && sign == true)
+            return INT_MAX;
+        if (ans > (long long)INT_MAX + 1 && sign == false)
+            return INT_MIN;
+
+        return sign ? ans : (-ans);
+    }
+};
